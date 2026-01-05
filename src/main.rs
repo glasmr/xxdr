@@ -1,8 +1,32 @@
 mod parse_args;
 
-use std::env;
+use std::{
+    env,
+    fs,
+    io
+};
+use std::io::Read;
+use parse_args::*;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    dbg!(args);
+    dbg!(&args);
+    let parsed_args: ParsedOptions = parse_args(args);
+
+    dbg!(&parsed_args);
+
+    let mut buffer: Vec<u8> = Vec::new();
+    if parsed_args.infile == None {
+        io::stdin().read_to_end(&mut buffer).unwrap_or_else(|err| {
+            panic!("Error reading from STDIN: {}", err);
+        });
+    } else {
+        let file_path = &parsed_args.infile.unwrap();
+        buffer = fs::read(file_path).unwrap_or_else(|err| {
+            panic!("Error reading file {}\nError: {}", file_path, err);
+        });
+    }
+
+
+
 }
