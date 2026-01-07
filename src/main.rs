@@ -30,6 +30,13 @@ fn main() {
     }
 
     let output: Vec<String> = build_output(&buffer, &parsed_args);
-    display_output(&output);
-
+    match display_output(&output) {
+        Err(e) => {
+            match e.kind() {
+                std::io::ErrorKind::BrokenPipe => {}
+                _ => {panic!("STDOUT Error: {e}")}
+            }
+        }
+        Ok(_) => {}
+    }
 }
