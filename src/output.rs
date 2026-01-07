@@ -1,9 +1,13 @@
 use std::io::Write;
 use crate::parse_args::ParsedOptions;
 
-pub fn build_output(buf: &Vec<u8>, options: &ParsedOptions) -> Vec<String> {
-    let mut lines: Vec<String> = Vec::new();
+pub fn build_output(buffer: &Vec<u8>, options: &ParsedOptions) -> Vec<String> {
     let mut byte_offset: u32 = 0;
+    let buf = if options.seek == None {buffer} else {
+        byte_offset = options.seek.unwrap().1;
+        &buffer[options.seek.unwrap().1 as usize..]
+    };
+    let mut lines: Vec<String> = Vec::new();
     let line_offset: u32 = options.columns.unwrap() as u32;
     let chunks = buf.chunks(options.columns.unwrap() as usize);
 
