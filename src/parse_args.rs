@@ -58,9 +58,9 @@ impl ParsedOptions {
             little_endian: false,
             autoskip: false,
             bits: false,
-            columns: Some(16),
+            columns: None, //16
             change_encoding: false,
-            group_size: Some(2),
+            group_size: None, //2
             help: false,
             c_include: false,
             len: None,
@@ -257,7 +257,17 @@ pub fn parse_args(raw_args: Vec<String>) -> ParsedOptions {
             }
         }
     }
+    set_defaults(&mut options);
     options
+}
+
+fn set_defaults(args: &mut ParsedOptions) {
+    if args.columns == None {
+        args.columns = Some(16);
+    }
+    if args.group_size == None {
+        if args.little_endian == true {args.group_size = Some(4);} else {args.group_size = Some(2);}
+    }
 }
 
 mod tests {
