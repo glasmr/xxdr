@@ -27,6 +27,7 @@ pub enum CommandOptions{
 }
 */
 #[derive(Debug)]
+#[allow(unused)]
 pub struct ParsedOptions {
     pub num_options: u32,
     pub little_endian: bool, // -e
@@ -51,6 +52,7 @@ pub struct ParsedOptions {
     pub outfile: Option<String>,
 }
 
+#[allow(unused)]
 impl ParsedOptions {
     pub fn new() -> ParsedOptions {
         ParsedOptions{
