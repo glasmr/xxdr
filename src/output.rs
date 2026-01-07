@@ -52,6 +52,7 @@ pub fn display_output(output: &Vec<String>) ->std::io::Result<()> {
     }
     Ok(())
 }
+#[allow(unused)]
 pub fn output_to_file(output: &Vec<String>, path: &String) -> std::io::Result<()> {unimplemented!()}
 
 
