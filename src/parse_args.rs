@@ -29,20 +29,24 @@ pub enum CommandOptions{
 #[derive(Debug)]
 pub struct ParsedOptions {
     pub num_options: u32,
+    pub little_endian: bool, // -e
+    pub group_size: Option<u8>, // -g bytes
+    pub columns: Option<u8>, // -c cols
+    pub len: Option<u32>, // -l len
+    pub seek: Option<(Option<char>, u32)>, // -s [+][-] seek
+    pub uppercase: bool, // -u
+    pub help: bool, // -h
+    pub version: bool, //-v
+
+    //unimplemented
     pub autoskip: bool,
     pub bits: bool,
-    pub columns: Option<u8>,
     pub change_encoding: bool,
-    pub group_size: Option<u8>,
-    pub help: bool,
     pub c_include: bool,
-    pub len: Option<u32>,
     pub postscript: bool,
     pub revert: bool,
     pub seek_offset: Option<u32>,
-    pub seek: Option<(Option<char>, u32)>,
-    pub uppercase: bool,
-    pub version: bool,
+
     pub infile: Option<String>,
     pub outfile: Option<String>,
 }
@@ -51,11 +55,12 @@ impl ParsedOptions {
     pub fn new() -> ParsedOptions {
         ParsedOptions{
             num_options: 0,
+            little_endian: false,
             autoskip: false,
             bits: false,
-            columns: None,
+            columns: Some(16),
             change_encoding: false,
-            group_size: None,
+            group_size: Some(2),
             help: false,
             c_include: false,
             len: None,
@@ -72,6 +77,10 @@ impl ParsedOptions {
 
     pub fn autoskip(&mut self, flag: bool) {
         self.autoskip = flag;
+        self.num_options += 1;
+    }
+    pub fn little_endian(&mut self, flag: bool) {
+        self.little_endian = flag;
         self.num_options += 1;
     }
     pub fn bits(&mut self, flag: bool) {
@@ -137,6 +146,7 @@ impl ParsedOptions {
 
 }
 
+#[allow(unused_assignments)]
 pub fn parse_args(raw_args: Vec<String>) -> ParsedOptions {
     let mut options: ParsedOptions = ParsedOptions::new();
     let mut args_itr = raw_args.iter().skip(1).peekable();
@@ -192,34 +202,43 @@ pub fn parse_args(raw_args: Vec<String>) -> ParsedOptions {
                 }
                 _ => match itr.as_str() {
                     "-a" | "-autoskip" => {
-                        options.autoskip(true);
+                        //options.autoskip(true);
+                        unimplemented!()
+                    }
+                    "-e" => {
+                        options.little_endian(true);
                     }
                     "-b" | "-bits" => {
-                        options.bits(true);
+                        //options.bits(true);
+                        unimplemented!()
                     }
                     "-E" | "-EBCDIC" => {
-                        options.change_encoding(true);
+                        //options.change_encoding(true);
+                        unimplemented!()
                     }
                     "-h" | "-help" => {
                         options.help(true);
                     }
                     "-i" | "-include" => {
-                        options.c_include(true);
+                        //options.c_include(true);
+                        unimplemented!()
                     }
                     "-p" | "-ps" | "-postscript" | "-plain" => {
-                        options.postscript(true);
+                        //options.postscript(true);
+                        unimplemented!()
                     }
                     "-r" | "-revert" => {
-                        options.revert(true);
+                        //options.revert(true);
                         if args_itr.peek().unwrap().as_str() == "-seek" {
                             args_itr.next();
                             itr = args_itr.next().unwrap();
-                            options.seek_offset(itr.parse::<u32>().unwrap_or_else(
+                            /*options.seek_offset(itr.parse::<u32>().unwrap_or_else(
                                 |err| {
                                     panic!("{err}: failed to parse seek argument")
                                 }
-                            ));
+                            ));*/
                         }
+                        unimplemented!()
                     }
                     "-u" => {
                         options.uppercase(true);
