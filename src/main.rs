@@ -31,13 +31,21 @@ fn main() {
     }
 
     let output: Vec<String> = build_output(&buffer, &parsed_args);
-    match display_output(&output) {
-        Err(e) => {
-            match e.kind() {
-                io::ErrorKind::BrokenPipe => {}
-                _ => {panic!("STDOUT Error: {e}")}
+    if &parsed_args.outfile == &None {
+        match display_output(&output) {
+            Err(e) => {
+                match e.kind() {
+                    io::ErrorKind::BrokenPipe => {}
+                    _ => {panic!("STDOUT Error: {e}")}
+                }
             }
+            Ok(_) => {}
         }
-        Ok(_) => {}
+    } else {
+        match output_to_file(&output, &parsed_args.outfile.as_ref().unwrap()) {
+            Err(e) => {panic!("IO Error: {e}")}
+            Ok(_) => {}
+        }
     }
+
 }

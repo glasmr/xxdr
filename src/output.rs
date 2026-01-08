@@ -1,4 +1,5 @@
-use std::io::Write;
+use std::io::{Seek, Write};
+use std::path::Path;
 use crate::parse_args::ParsedOptions;
 
 pub fn build_output(buffer: &Vec<u8>, options: &ParsedOptions) -> Vec<String> {
@@ -58,6 +59,23 @@ pub fn display_output(output: &Vec<String>) -> std::io::Result<()> {
     Ok(())
 }
 #[allow(unused)]
-pub fn output_to_file(output: &Vec<String>, path: &String) -> std::io::Result<()> {unimplemented!()}
+pub fn output_to_file(output: &Vec<String>, path: &String) -> std::io::Result<()> {
+    let path = Path::new(path);
+    let mut file: std::fs::File;
+    match std::fs::File::open(path) {
+        Err(e) => {
+            match e.kind() {
+                std::io::ErrorKind::NotFound => {file = std::fs::File::create(path).expect("Failed to create file")},
+                _ => {panic!("Failed to open or create file: {e}")}
+            }
+        }
+        Ok(_file) => {file = _file}
+    }
+    file.seek(std::io::SeekFrom::Start(0))?;
+    for line in output {
+        file.write_all(line.as_bytes())?;
+    }
+    Ok(())
+}
 
 
