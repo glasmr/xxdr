@@ -36,6 +36,8 @@ pub struct ParsedOptions {
     pub len: Option<u32>, // -l len
     pub seek: Option<(Option<char>, u32)>, // -s [+][-] seek
     pub uppercase: bool, // -u
+    pub revert: bool, //-r
+    pub seek_offset: Option<u32>, //-seek offset (only after -r)
     pub help: bool, // -h
     pub version: bool, //-v
 
@@ -45,8 +47,6 @@ pub struct ParsedOptions {
     pub change_encoding: bool,
     pub c_include: bool,
     pub postscript: bool,
-    pub revert: bool,
-    pub seek_offset: Option<u32>,
 
     pub infile: Option<String>,
     pub outfile: Option<String>,
@@ -230,15 +230,15 @@ pub fn parse_args(raw_args: Vec<String>) -> ParsedOptions {
                         unimplemented!()
                     }
                     "-r" | "-revert" => {
-                        //options.revert(true);
+                        options.revert(true);
                         if args_itr.peek().unwrap().as_str() == "-seek" {
                             args_itr.next();
                             itr = args_itr.next().unwrap();
-                            /*options.seek_offset(itr.parse::<u32>().unwrap_or_else(
+                            options.seek_offset(itr.parse::<u32>().unwrap_or_else(
                                 |err| {
                                     panic!("{err}: failed to parse seek argument")
                                 }
-                            ));*/
+                            ));
                         }
                         unimplemented!()
                     }
