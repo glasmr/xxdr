@@ -53,7 +53,6 @@ fn build_text_str(bytes: &[u8]) -> String {
 
 pub fn display_output(output: &Vec<String>) -> std::io::Result<()> {
     for line in output {
-        //print!("{}", line);
         std::io::stdout().write_all(line.as_bytes())?;
     }
     Ok(())
