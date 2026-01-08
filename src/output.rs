@@ -3,10 +3,12 @@ use crate::parse_args::ParsedOptions;
 
 pub fn build_output(buffer: &Vec<u8>, options: &ParsedOptions) -> Vec<String> {
     let mut byte_offset: u32 = 0;
-    let buf = if options.seek == None {buffer} else {
+    let len: Option<u32> = options.len;
+    let mut buf = if options.seek == None {buffer} else {
         byte_offset = options.seek.unwrap().1;
         &buffer[options.seek.unwrap().1 as usize..]
     };
+    buf = if len == None {buf} else {&buf[0..len.unwrap() as usize]};
     let mut lines: Vec<String> = Vec::new();
     let line_offset: u32 = options.columns.unwrap() as u32;
     let chunks = buf.chunks(options.columns.unwrap() as usize);
@@ -49,7 +51,7 @@ fn build_text_str(bytes: &[u8]) -> String {
     text_str
 }
 
-pub fn display_output(output: &Vec<String>) ->std::io::Result<()> {
+pub fn display_output(output: &Vec<String>) -> std::io::Result<()> {
     for line in output {
         //print!("{}", line);
         std::io::stdout().write_all(line.as_bytes())?;

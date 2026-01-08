@@ -33,7 +33,7 @@ fn main() {
     match display_output(&output) {
         Err(e) => {
             match e.kind() {
-                std::io::ErrorKind::BrokenPipe => {}
+                io::ErrorKind::BrokenPipe => {}
                 _ => {panic!("STDOUT Error: {e}")}
             }
         }
