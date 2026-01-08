@@ -1,4 +1,6 @@
+use std::io::Write;
 use crate::parse_args::ParsedOptions;
+
 
 pub fn revert(buffer: &[u8], options: &ParsedOptions) {
     let buf = if options.seek_offset == None {buffer} else {
@@ -29,11 +31,15 @@ fn process_line(line: &Vec<u8>) -> Vec<u8> {
     line_str = line_str.trim_start_matches(": ").to_string();
     line_str = line_str.trim_end_matches("  ").to_string();
     line_str.retain(|c| c != ' ');
-    Vec::from(line_str.as_bytes())
+    hex::decode(line_str.as_bytes()).unwrap_or_else(|err| {panic!("Decoding error: {err}")})
 }
 
 
-pub fn output_stdout(output: &Vec<u8>) {unimplemented!()}
-pub fn output_to_file(output: &Vec<u8>, path: &String) {unimplemented!()}
+pub fn output_stdout(output: &Vec<u8>) {
+    std::io::stdout().write_all(output).expect("Write to stdout failed");
+}
+pub fn output_to_file(output: &Vec<u8>, path: &String) {
+    unimplemented!()
+}
 
 
