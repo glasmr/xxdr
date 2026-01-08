@@ -13,10 +13,10 @@ use output::*;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    dbg!(&args);
+    //dbg!(&args);
     let parsed_args: ParsedOptions = parse_args(args);
 
-    dbg!(&parsed_args);
+    //dbg!(&parsed_args);
 
     let mut buffer: Vec<u8> = Vec::new();
     if parsed_args.infile == None {
