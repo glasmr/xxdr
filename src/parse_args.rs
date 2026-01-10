@@ -240,7 +240,6 @@ pub fn parse_args(raw_args: Vec<String>) -> ParsedOptions {
                                 }
                             ));
                         }
-                        unimplemented!()
                     }
                     "-u" => {
                         options.uppercase(true);
