@@ -1,4 +1,5 @@
 use std::io::Write;
+use std::path::Path;
 use crate::parse_args::ParsedOptions;
 
 
@@ -20,7 +21,10 @@ pub fn revert(buffer: &[u8], options: &ParsedOptions) {
     if options.outfile == None {
         output_stdout(&output_buf)
     } else {
-        output_to_file(&output_buf, options.outfile.as_ref().unwrap());
+        match output_to_file(&output_buf, options.outfile.as_ref().unwrap()) {
+            Err(e) => panic!("Error writing file: {}", e),
+            Ok(_) => {}
+        }
     }
 }
 
@@ -38,8 +42,19 @@ fn process_line(line: &Vec<u8>) -> Vec<u8> {
 pub fn output_stdout(output: &Vec<u8>) {
     std::io::stdout().write_all(output).expect("Write to stdout failed");
 }
-pub fn output_to_file(output: &Vec<u8>, path: &String) {
-    unimplemented!()
+pub fn output_to_file(output: &Vec<u8>, path: &String) -> std::io::Result<()> {
+    let path = Path::new(path);
+    let mut file: std::fs::File;
+    match std::fs::File::open(path) {
+        Err(e) => {
+            match e.kind() {
+                std::io::ErrorKind::NotFound => {file = std::fs::File::create(path).expect("Failed to create file")},
+                _ => {panic!("Failed to open or create file: {e}")}
+            }
+        }
+        Ok(_file) => {file = _file}
+    }
+    file.write_all(output)
 }
 
 
