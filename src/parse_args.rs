@@ -30,15 +30,15 @@ pub enum CommandOptions{
 #[allow(unused)]
 pub struct ParsedOptions {
     pub num_options: u32,
+    pub columns: Option<u8>, // -c cols
     pub little_endian: bool, // -e
     pub group_size: Option<u8>, // -g bytes
-    pub columns: Option<u8>, // -c cols
+    pub help: bool, // -h
     pub len: Option<u32>, // -l len
-    pub seek: Option<(Option<char>, u32)>, // -s [+][-] seek
-    pub uppercase: bool, // -u
     pub revert: bool, //-r
     pub seek_offset: Option<u32>, //-seek offset (only after -r)
-    pub help: bool, // -h
+    pub seek: Option<(Option<char>, u32)>, // -s [+][-] seek
+    pub uppercase: bool, // -u
     pub version: bool, //-v
 
     //unimplemented
