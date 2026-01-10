@@ -32,9 +32,13 @@ fn process_line(line: &Vec<u8>) -> Vec<u8> {
     let mut line_str = String::from_utf8(line.clone()).unwrap_or_else(|err| {
         panic!("UTF8 error: {err}");
     });
-    line_str = line_str.trim_start_matches(": ").to_string();
-    line_str = line_str.trim_end_matches("  ").to_string();
+    println!("{}", line_str);
+    let mut split_str = line_str.split(": ").collect::<Vec<&str>>();
+    line_str = split_str[1].to_string();
+    split_str = line_str.split("  ").collect::<Vec<&str>>();
+    line_str = split_str[0].to_string();
     line_str.retain(|c| c != ' ');
+    println!("{}", line_str);
     hex::decode(line_str.as_bytes()).unwrap_or_else(|err| {panic!("Decoding error: {err}")})
 }
 
