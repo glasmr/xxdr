@@ -10,7 +10,7 @@ use std::{
 };
 use parse_args::*;
 use output::*;
-use crate::revert::revert;
+use revert::revert;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
